@@ -32,8 +32,8 @@
 <path d="M176 324H346Q365 324 355 346L374 369Q376 383 359 383H157Q141 383 146 367L165 346Q154 324 176 324Z"/>
 <path d="M165 346H355M146 369H374M186 155L209 148M144 207L153 202" stroke-linecap="round"/></g>
 <g fill="#142d45" font-family="Georgia" font-style="italic" font-size="32"><text x="59" y="119">π</text><text x="380" y="68">x² + y²</text><text x="420" y="289">√2</text><circle cx="69" cy="354" r="8"/><circle cx="459" cy="92" r="7"/></g><path fill="#ed7143" d="M123 35l6 22 22 6-22 6-6 22-6-22-22-6 22-6zM465 167l5 17 17 5-17 5-5 17-5-17-17-5 17-5z"/>
-</svg></div><div class="band">♜　 الشطرنج　 ✦　 الحساب السريع　 ✦　 الذاكرة　 ✦　 المنطق　 ✦　 المتتاليات　 ✦　 الهندسة　 ♜</div>
-<div class="row heading" id="discover"><h2>اختر لعبتك</h2><span>١٣ لعبة　↙</span></div>
+</svg></div><div class="band">♜　 الشطرنج　 ✦　 الحساب السريع　 ✦　 الذاكرة　 ✦　 المتتاليات　 ✦　 الهندسة　 ♜</div>
+<div class="row heading" id="discover"><h2>اختر لعبتك</h2><span>١٢ لعبة　↙</span></div>
 <div class="tracks">
 <a href="#games" onclick="selectGame(0)"><i>♞</i>مسارات الحصان<small id="count0"></small><progress id="bar0" max="24"></progress></a>
 <a href="#games" onclick="selectGame(1)"><i>√x</i>ألغاز الرياضيات<small id="count1"></small><progress id="bar1" max="24"></progress></a>
@@ -42,7 +42,7 @@
 <a href="#chessRoom" onclick="el('opponent').value=2;beginChess()"><i>♛</i>مباراة شطرنج<small>كمبيوتر أو صديق</small></a>
 <a href="#chessRoom" onclick="el('opponent').value=4;beginChess()"><i>♚</i>كش مات<small>نقلة أو نقلتان</small></a>
 <a href="#numbers"><i>⑨</i>سودوكو<small>شبكة ٩ × ٩</small></a>
-<a href="#brain"><i>?</i>المنطق والتخمين<small>استنتج العدد واختبر تفكيرك</small></a>
+<a href="#brain"><i>?</i>خمّن العدد<small>من ١ إلى ١٠٠</small></a>
 <a href="#extraRoom" onclick="extraGame(0)"><i>♛</i>الوزيرات الثماني<small>♕　+40 XP</small></a>
 <a href="#extraRoom" onclick="extraGame(1)"><i>✦</i>أطفئ الأنوار<small>4 × 4　+20 XP</small></a>
 <a href="#extraRoom" onclick="extraGame(2)"><i>123</i>رتّب الأرقام<small>3 × 3　+20 XP</small></a>
@@ -58,7 +58,7 @@
 <label>ترقية البيدق<select id="promo"><option value="q">وزير</option><option value="r">قلعة</option><option value="b">فيل</option><option value="n">حصان</option></select></label>
 <div dir="ltr" id="movesList"></div></div><div id="gridChess" dir="ltr"></div></div></section>
 <section id="numbers"><div class="play"><div><h2>سودوكو</h2><p>استخدم الأرقام من ١ إلى ٩ مرة واحدة في كل صف وعمود ومربع من تسع خانات. يظهر التكرار بالأحمر.</p><button onclick="sudoku()">شبكة جديدة</button></div><div id="sudoku" dir="ltr"></div></div></section>
-<section id="brain"><div><h2>خمّن العدد</h2><p id="clue"></p><form onsubmit="tryNumber(event)"><input type="number" min="1" max="100" required id="guess" aria-label="عدد"><button>جرّب</button></form><button onclick="newNumber()">عدد جديد</button></div><div><h2>اختبر منطقك</h2><p id="riddle"></p><div id="choices"></div></div></section>
+<section id="brain" style="display:block;text-align:center"><div><h2>خمّن العدد</h2><p id="clue"></p><form onsubmit="tryNumber(event)"><input type="number" min="1" max="100" required id="guess" aria-label="عدد"><button>جرّب</button></form><button onclick="newNumber()">عدد جديد</button></div></section>
 <section id="arcade"><div class="row"><h2 id="arcTitle">ذاكرة الرقعة</h2><div class="tabs"><button onclick="memoryGame()">ذاكرة جديدة</button><button onclick="speedGame()">سباق الأعداد</button></div></div><p id="arcStatus"></p><div id="arena"></div></section><section id="games"><div class="row"><h2>ساحة الألغاز</h2><div class="tabs"><button id="chessTab" onclick="selectGame(0)">♞ الشطرنج</button><button id="mathTab" onclick="selectGame(1)">∑ الرياضيات</button></div></div>
 <div id="picker"></div><div class="play"><div><small id="level"></small><h3 id="titleText"></h3><p id="desc"></p><button class="light" onclick="hint()">تلميح ✧</button> <button class="light" onclick="render()">إعادة المحاولة</button><div id="message" role="status"></div><button class="gold" id="next" onclick="advance()">اللغز التالي ←</button></div>
 <div id="board"></div><div id="math" hidden><div id="formula" dir="ltr"></div><div id="answers"></div></div></div></section><section id="profile"><div><h2>ملفي</h2><label>الاسم<input id="alias" maxlength="18"></label><label>الصورة<select id="avatar"><option>🦊</option><option>🦁</option><option>🐼</option><option>🐯</option><option>🐱</option></select></label>
@@ -66,7 +66,8 @@
 <progress max="100" id="xpbar"></progress><p id="trophies"></p><span hidden id="storageNote">تعذّر حفظ التقدّم في هذا المتصفح.</span></div>
 <div><h3>خبرة آخر ٧ أيام</h3><div id="chart"></div><h3>متجر الرقعات</h3><div id="shop"><button></button><button></button><button></button></div><span id="shopMsg"></span></div></section>
 <footer>♜　نقلة　 ✦　 <a href="#">العودة للأعلى ↑</a></footer></main>
-<script src="chess.js"></script><script src="club.js"></script><script src="app.js?v=9"></script><script src="language.js"></script></html>
+<script src="chess.js"></script><script src="club.js?v=10"></script><script src="app.js?v=10"></script><script src="language.js?v=10"></script></html>
+
 
 
 

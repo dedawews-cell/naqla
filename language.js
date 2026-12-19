@@ -29,7 +29,7 @@ const phrases=`نقلة|Naqla|Naqla
 كل ضغطة تعكس حالة المصباح وجيرانه الأفقيين والعموديين. أطفئها كلها.|Tap a light to toggle it and its horizontal and vertical neighbors. Turn them all off.|Chaque clic inverse la lampe et ses voisines horizontales et verticales. Éteins-les toutes.
 حرّك البلاطات المجاورة للفراغ لترتيب الأرقام من اليسار إلى اليمين، والفراغ في النهاية.|Slide adjacent tiles into the gap. Sort left to right, leaving the gap last.|Fais glisser les cases voisines du vide. Classe de gauche à droite, le vide à la fin.
 أنت X والكمبيوتر O. اصنع صفًا من ثلاث علامات أفقيًا أو عموديًا أو قطريًا.|You are X. Make a row of three horizontally, vertically or diagonally against O.|Tu joues X contre O. Aligne trois signes horizontalement, verticalement ou en diagonale.
-١٣ لعبة|13 games|13 jeux
+١٢ لعبة|12 games|12 jeux
 مسارات الحصان|Knight paths|Parcours du cavalier
 ألغاز الرياضيات|Math puzzles|Défis maths
 من 24 لغزًا|of 24 puzzles|sur 24 énigmes
@@ -43,8 +43,7 @@ const phrases=`نقلة|Naqla|Naqla
 نقلة أو نقلتان|One or two moves|Un ou deux coups
 سودوكو|Sudoku|Sudoku
 شبكة ٩ × ٩|9 × 9 grid|Grille 9 × 9
-المنطق والتخمين|Logic & guessing|Logique et devinettes
-استنتج العدد واختبر تفكيرك|Find the number|Trouve le nombre
+من ١ إلى ١٠٠|1 to 100|De 1 à 100
 نادي الشطرنج|Chess club|Club d’échecs
 بداية جديدة|New game|Nouvelle partie
 كمبيوتر|Computer|Ordinateur
@@ -76,7 +75,6 @@ const phrases=`نقلة|Naqla|Naqla
 أصغر من|Lower than|Plus petit que
 أصبت!|Correct!|Bravo !
 العدد هو|The number was|Le nombre était
-اختبر منطقك|Logic quiz|Quiz logique
 ذاكرة جديدة|Shuffle|Mélanger
 اقلب بطاقتين في كل محاولة لتجد القطع المتطابقة.|Flip two cards to find matching pieces.|Retourne deux cartes pour trouver les paires.
 الأزواج|Pairs|Paires
@@ -133,33 +131,9 @@ const phrases=`نقلة|Naqla|Naqla
 تم|Done|OK
 الحساب السريع|Speed maths|Calcul rapide
 الذاكرة|Memory|Mémoire
-المنطق|Logic|Logique
 المتتاليات|Sequences|Suites
 الهندسة|Geometry|Géométrie
-التالي|Next|Suivant
-تجاوزت المتسابق الثاني. ما ترتيبك؟|You pass the second runner. Your rank?|Tu dépasses le deuxième. Ton rang ?
-الأول|First|Premier
-الثاني|Second|Deuxième
-الثالث|Third|Troisième
-كل وردة زهرة. هل كل زهرة وردة؟|All roses are flowers. Are all flowers roses?|Toutes les roses sont des fleurs. L’inverse est-il vrai ?
-نعم|Yes|Oui
-لا|No|Non
-أبوان وابنان تقاسموا ثلاث تفاحات. لكل واحد تفاحة. كم شخصًا؟|Two fathers and two sons share three apples, one each. How many people?|Deux pères et deux fils partagent trois pommes, une chacun. Combien de personnes ?
-ثلاثة|Three|Trois
-أربعة|Four|Quatre
-خمسة|Five|Cinq
-أمس كان الأحد. ما اليوم بعد غد؟|Yesterday was Sunday. What day is the day after tomorrow?|Hier c’était dimanche. Quel jour sera-t-on après-demain ?
-الثلاثاء|Tuesday|Mardi
-الخميس|Thursday|Jeudi
-الأربعاء|Wednesday|Mercredi
-إذا استغرقت خمس آلات خمس دقائق لصنع خمس قطع، فكم دقيقة تحتاج مئة آلة لصنع مئة قطعة؟|Five machines make five parts in five minutes. Minutes for 100 machines to make 100 parts?|Cinq machines font cinq pièces en cinq minutes. Combien de minutes pour 100 pièces avec 100 machines ?
-مئة|100|100
-خمس|5|5
-عشر|10|10
-سلمى أطول من ريم وريم أطول من ليلى. من الأقصر؟|Salma is taller than Reem who is taller than Layla. Who is shortest?|Salma est plus grande que Reem qui est plus grande que Layla. Qui est la plus petite ?
-ليلى|Layla|Layla
-سلمى|Salma|Salma
-ريم|Reem|Reem`.split('\n').map(row=>row.split('|'))
+التالي|Next|Suivant`.split('\n').map(row=>row.split('|'))
 const mathWords=`Missing number|Nombre manquant|Compare successive differences.|Compare les écarts successifs.
 Find x|Trouve x|Subtract 7, then divide by 3.|Soustrais 7 puis divise par 3.
 Board squares|Cases de l’échiquier|Eight rows of eight squares.|Huit rangées de huit cases.
@@ -213,6 +187,8 @@ function setLanguage(){
 language.onchange=setLanguage
 setLanguage()
 new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(translate))).observe(document.body,{subtree:true,childList:true})
+
+
 
 
 

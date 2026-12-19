@@ -247,9 +247,9 @@ function speedGame(){
 memoryGame()
 
 
-initClub();beginChess();sudoku();logic();newNumber()
+initClub();beginChess();sudoku();newNumber()
 function chooseArt(classic){
-  el('woodPhoto').hidden=!classic;el('clayPhoto').hidden=classic
+  el('clayPhoto').hidden=false
   el('classicBtn').setAttribute('aria-pressed',String(classic))
   el('modernBtn').setAttribute('aria-pressed',String(!classic))
   try{localStorage.setItem('naqlaArtworkRed',classic?'classic':'modern')}catch{}
@@ -368,3 +368,5 @@ function extraGame(k){
   }
   drawExtra()
 }
+
+

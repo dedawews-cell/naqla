@@ -174,27 +174,4 @@ function tryNumber(e){
   else if(attempt===7)input.disabled=true
   else input.select()
 }
-const riddles=[
-['تجاوزت المتسابق الثاني. ما ترتيبك؟',['الأول','الثاني','الثالث'],1],
-['كل وردة زهرة. هل كل زهرة وردة؟',['نعم','لا'],1],
-['أبوان وابنان تقاسموا ثلاث تفاحات. لكل واحد تفاحة. كم شخصًا؟',['ثلاثة','أربعة','خمسة'],0],
-['أمس كان الأحد. ما اليوم بعد غد؟',['الثلاثاء','الخميس','الأربعاء'],2],
-['إذا استغرقت خمس آلات خمس دقائق لصنع خمس قطع، فكم دقيقة تحتاج مئة آلة لصنع مئة قطعة؟',['مئة','خمس','عشر'],1],
-['سلمى أطول من ريم وريم أطول من ليلى. من الأقصر؟',['ليلى','سلمى','ريم'],0]]
-let riddle=0
-function logic(){
-  const [q,answers,right]=riddles[riddle]
-  el('riddle').textContent=q
-  const box=el('choices');box.replaceChildren()
-  answers.forEach((a,i)=>{
-    const b=document.createElement('button');b.textContent=a
-    b.onclick=()=>{
-      if(i!==right){b.disabled=true;b.style.opacity=.4;return}
-      box.replaceChildren();reward(5,'💡')
-      const next=document.createElement('button')
-      next.textContent='✓　التالي ←';next.onclick=()=>{riddle=(riddle+1)%riddles.length;logic()};box.append(next)
-    }
-    box.append(b)
-  })
-}
 
